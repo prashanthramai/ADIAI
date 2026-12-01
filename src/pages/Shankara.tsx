@@ -1,5 +1,5 @@
 import { SmokeCanvas } from '../components/SmokeCanvas';
-import { LensBadge } from '../components/ui';
+import { ClaimText, LensBadge, Sources } from '../components/ui';
 import { LENSES } from '../data';
 import { ATTRIBUTION_LABEL, SHANKARA } from '../data/shankara';
 import { useTitle } from '../lib/title';
@@ -27,7 +27,7 @@ export function Shankara() {
           <p className="iast">{maxim.iast}</p>
           <p className="rendering">“{maxim.rendering}”</p>
           <p className="note">
-            <LensBadge id="fact" /> {maxim.note}
+            <LensBadge id="fact" /> {maxim.note} <Sources sources={maxim.sources} />
           </p>
         </blockquote>
       </section>
@@ -40,7 +40,7 @@ export function Shankara() {
             {SHANKARA.claims
               .filter((c) => c.lens === l.id)
               .map((c) => (
-                <p key={c.text}>{c.text}</p>
+                <ClaimText key={c.text} claim={c} />
               ))}
           </div>
         ))}

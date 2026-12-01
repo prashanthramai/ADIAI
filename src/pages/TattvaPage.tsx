@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { SmokeCanvas } from '../components/SmokeCanvas';
-import { LensBadge, VerseCard } from '../components/ui';
+import { ClaimText, LensBadge, VerseCard } from '../components/ui';
 import { LENSES, getConcept, getText, versesOfConcept } from '../data';
 import { useTitle } from '../lib/title';
 import { NotFound } from './NotFound';
@@ -47,7 +47,7 @@ export function TattvaPage() {
               <LensBadge id={l.id} />
               <p className="lens-test">{l.test}</p>
               {claims.map((c) => (
-                <p key={c.text}>{c.text}</p>
+                <ClaimText key={c.text} claim={c} />
               ))}
             </div>
           );
