@@ -1,3 +1,4 @@
+import { S } from './sources';
 import type { Concept } from './types';
 
 export const CONCEPTS: Concept[] = [
@@ -7,7 +8,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'ऋत',
     gloss: 'Cosmic order, truth-in-motion',
     claims: [
-      { lens: 'fact', text: 'A core Ṛgvedic term for the order of nature and ritual; it is cognate with Avestan aša and is an ancestor of the later idea of dharma.' },
+      { lens: 'fact', text: 'A core Ṛgvedic term for the order of nature and ritual; it is cognate with Avestan aša and is an ancestor of the later idea of dharma.', sources: [S.rta] },
       { lens: 'wisdom', text: 'The world is lawful. Living in step with how things actually work, rather than against it, is a stance anyone can adopt.' },
       { lens: 'lore', text: 'The gods Mitra and Varuṇa are its guardians; the dawn and the seasons keep to its path.' },
       { lens: 'resonance', text: 'Modern science also assumes a lawful universe described by regular laws. A shared intuition, not a shared discovery.' },
@@ -19,7 +20,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'रुद्र शिव',
     gloss: 'The fierce one, the auspicious one',
     claims: [
-      { lens: 'fact', text: 'Rudra is a storm-archer and healer with only a handful of Ṛgvedic hymns; śiva (“auspicious”) is first his epithet, and the Śvetāśvatara Upaniṣad first makes him the one supreme Lord.' },
+      { lens: 'fact', text: 'Rudra is a storm-archer and healer with only a handful of Ṛgvedic hymns; śiva (“auspicious”) is first his epithet, and the Śvetāśvatara Upaniṣad first makes him the one supreme Lord.', sources: [S.rudra, S.shiva, S.svet] },
       { lens: 'lore', text: 'His arrows bring sickness and his remedies heal; he wears braided hair and is praised as three-eyed (tryambaka).' },
       { lens: 'religion', text: 'The Śrī Rudram and the Mahāmṛtyuñjaya mantra are chanted in worship for protection and healing, a practice of faith.' },
       { lens: 'realisation', text: 'The Māṇḍūkya calls the Fourth, awareness itself, śivam: “auspicious.” In Advaita, Śiva names the Self rather than a god outside it.' },
@@ -31,7 +32,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'सृष्टि',
     gloss: 'Emanation, the coming-forth of the world',
     claims: [
-      { lens: 'fact', text: 'The Ṛgveda holds several competing creation hymns: the Nāsadīya (10.129), Hiraṇyagarbha (10.121) and Puruṣa (10.90) sūktas.' },
+      { lens: 'fact', text: 'The Ṛgveda holds several competing creation hymns: the Nāsadīya (10.129), Hiraṇyagarbha (10.121) and Puruṣa (10.90) sūktas.', sources: [S.nasadiya, S.hiranya, S.purusha] },
       { lens: 'wisdom', text: 'The Nāsadīya models intellectual honesty: it asks how the world began and ends by admitting that even its overseer may not know.' },
       { lens: 'lore', text: 'A golden embryo, a cosmic person offered in sacrifice, a heat that stirs the dark waters: images of origin, not physical accounts.' },
       { lens: 'religion', text: 'Vedānta teaches that Brahman is that from which the world arises, by which it lives and into which it returns.' },
@@ -44,8 +45,8 @@ export const CONCEPTS: Concept[] = [
     deva: 'ब्रह्मन्',
     gloss: 'The ground of all that is',
     claims: [
-      { lens: 'fact', text: 'In the Ṛgveda the word means a sacred formula or prayer; by the Upaniṣads it names the ultimate reality.' },
-      { lens: 'fact', text: 'Vedānta’s schools disagree about it: Advaita (non-dual), Viśiṣṭādvaita (qualified non-dual) and Dvaita (dual) give different accounts of how Brahman and the self relate.' },
+      { lens: 'fact', text: 'In the Ṛgveda the word means a sacred formula or prayer; by the Upaniṣads it names the ultimate reality.', sources: [S.brahman] },
+      { lens: 'fact', text: 'Vedānta’s schools disagree about it: Advaita (non-dual), Viśiṣṭādvaita (qualified non-dual) and Dvaita (dual) give different accounts of how Brahman and the self relate.', sources: [S.vedanta] },
       { lens: 'wisdom', text: 'The inquiry asks what remains constant through every change. That question can be pursued by anyone.' },
       { lens: 'religion', text: 'That Brahman exists and is the world’s source is known, the Brahma Sūtras say, through scripture.' },
       { lens: 'realisation', text: 'For Śaṅkara, scripture points but realisation must be one’s own: Brahman is not an object to be believed in but the awareness one already is.' },
@@ -57,7 +58,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'आत्मन्',
     gloss: 'The Self, the innermost “I”',
     claims: [
-      { lens: 'fact', text: 'The word first meant “breath” and then “oneself”; the Upaniṣads make it the central object of inquiry.' },
+      { lens: 'fact', text: 'The word first meant “breath” and then “oneself”; the Upaniṣads make it the central object of inquiry.', sources: [S.atman] },
       { lens: 'wisdom', text: 'Awareness is present in every experience but is never itself one of the objects experienced. This can be checked by attending to attention.' },
       { lens: 'lore', text: 'Indra and the demon Virocana study the Self with Prajāpati; Virocana leaves thinking it is the body, while Indra returns again and again (Chāndogya 8.7–12).' },
       { lens: 'religion', text: 'That the Self is unborn and undying, and passes from body to body until freed, is a metaphysical teaching beyond the reach of evidence.' },
@@ -71,7 +72,7 @@ export const CONCEPTS: Concept[] = [
     gloss: 'The witness',
     claims: [
       { lens: 'wisdom', text: 'Stepping back to watch thoughts and feelings, rather than being swept by them, is a skill that improves with practice.' },
-      { lens: 'fact', text: 'Decentering, observing thoughts as passing events, is a studied mechanism in modern mindfulness-based therapies.' },
+      { lens: 'fact', text: 'Decentering, observing thoughts as passing events, is a studied mechanism in modern mindfulness-based therapies.', sources: [S.mbct] },
       { lens: 'lore', text: 'Two birds on one tree: one eats the fruit, one only watches (Ṛgveda 1.164.20, Muṇḍaka 3.1.1).' },
       { lens: 'resonance', text: 'A system can log its own processes without that log being awareness. Whether any witness lies behind computation is an open question.' },
     ],
@@ -82,7 +83,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'माया',
     gloss: 'Power of appearance',
     claims: [
-      { lens: 'fact', text: 'In the Ṛgveda māyā means the uncanny power or cunning of gods such as Indra and Varuṇa. The Śvetāśvatara calls nature māyā, and Śaṅkara later makes it a technical term for appearance.' },
+      { lens: 'fact', text: 'In the Ṛgveda māyā means the uncanny power or cunning of gods such as Indra and Varuṇa. The Śvetāśvatara calls nature māyā, and Śaṅkara later makes it a technical term for appearance.', sources: [S.maya] },
       { lens: 'wisdom', text: 'Do not mistake the rope for a snake: what we perceive is partly constructed, so look again before reacting.' },
       { lens: 'religion', text: 'For Advaita the world of many things is an appearance of the one Brahman, neither simply real nor simply unreal.' },
       { lens: 'resonance', text: 'Neuroscience describes perception as the brain’s best guess about its inputs. An echo of māyā, not a proof of it.' },
@@ -94,9 +95,9 @@ export const CONCEPTS: Concept[] = [
     deva: 'कर्म',
     gloss: 'Action and its consequences',
     claims: [
-      { lens: 'fact', text: 'In the Vedas karma meant ritual action; ethical karma appears in the Bṛhadāraṇyaka and is shared with Buddhism and Jainism.' },
+      { lens: 'fact', text: 'In the Vedas karma meant ritual action; ethical karma appears in the Bṛhadāraṇyaka and is shared with Buddhism and Jainism.', sources: [S.karma] },
       { lens: 'wisdom', text: 'Repeated actions become habits and habits become character, which is testable in anyone’s life.' },
-      { lens: 'fact', text: 'In his commentaries Śaṅkara argues that action can purify the mind but cannot by itself liberate; only knowledge does.' },
+      { lens: 'fact', text: 'In his commentaries Śaṅkara argues that action can purify the mind but cannot by itself liberate; only knowledge does.', sources: [S.iepShankara] },
       { lens: 'religion', text: 'That deeds determine the conditions of future births is a doctrine of faith, not an empirical finding.' },
     ],
   },
@@ -106,7 +107,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'धर्म',
     gloss: 'What upholds; right conduct',
     claims: [
-      { lens: 'fact', text: 'From the root dhṛ, “to hold, uphold.” It became the first of the four aims of life (dharma, artha, kāma, mokṣa).' },
+      { lens: 'fact', text: 'From the root dhṛ, “to hold, uphold.” It became the first of the four aims of life (dharma, artha, kāma, mokṣa).', sources: [S.dharma, S.purushartha] },
       { lens: 'wisdom', text: 'What upholds a community is the question, not a fixed list: truthfulness, concord and non-harm recur across the Vedic texts.' },
       { lens: 'religion', text: 'Traditional texts prescribe duties by class and stage of life (varṇāśrama); these social codes are religious, historically contested, and rejected by many reformers.' },
     ],
@@ -117,7 +118,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'मोक्ष',
     gloss: 'Liberation',
     claims: [
-      { lens: 'fact', text: 'Mokṣa is the fourth and highest of the puruṣārthas, the aims of human life.' },
+      { lens: 'fact', text: 'Mokṣa is the fourth and highest of the puruṣārthas, the aims of human life.', sources: [S.purushartha] },
       { lens: 'wisdom', text: 'Freedom from compulsive craving can be tasted now. Advaita’s ideal of jīvanmukti is liberation while living.' },
       { lens: 'religion', text: 'Final release from the cycle of rebirth is promised on the authority of scripture (Brahma Sūtra 4.4.22).' },
     ],
@@ -128,7 +129,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'संसार',
     gloss: 'The round of rebirth',
     claims: [
-      { lens: 'fact', text: 'The early Ṛgveda describes an afterlife with the ancestors, not rebirth; a clear doctrine of rebirth first appears in the oldest Upaniṣads.' },
+      { lens: 'fact', text: 'The early Ṛgveda describes an afterlife with the ancestors, not rebirth; a clear doctrine of rebirth first appears in the oldest Upaniṣads.', sources: [S.samsara] },
       { lens: 'lore', text: 'The “two paths” after death, of the fathers and of the gods (pitṛyāna and devayāna), are taught in the Chāndogya and Bṛhadāraṇyaka.' },
       { lens: 'religion', text: 'Rebirth is a core belief of Hindu, Buddhist and Jain traditions. There is no scientific evidence for it.' },
     ],
@@ -139,7 +140,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'प्राण',
     gloss: 'Breath, life-force',
     claims: [
-      { lens: 'fact', text: 'Slow, controlled breathing measurably shifts heart rate and nervous-system arousal, a well-studied effect.' },
+      { lens: 'fact', text: 'Slow, controlled breathing measurably shifts heart rate and nervous-system arousal, a well-studied effect.', sources: [S.breath] },
       { lens: 'wisdom', text: 'Breath is the one bodily rhythm you can both leave alone and steer; using it to steady the mind is a skill.' },
       { lens: 'lore', text: 'The senses quarrel over who is greatest; when breath begins to leave, all of them fail, and breath is crowned (Bṛhadāraṇyaka 6.1).' },
       { lens: 'religion', text: 'Prāṇa as a cosmic vital energy flowing through subtle channels (nāḍīs) is a traditional belief, not an anatomical finding.' },
@@ -151,7 +152,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'पुरुष प्रकृति',
     gloss: 'Seer and nature',
     claims: [
-      { lens: 'fact', text: 'The pairing is the foundation of Sāṅkhya philosophy. Śaṅkara argues against Sāṅkhya’s dualism at length in his Brahma Sūtra commentary (2.2).' },
+      { lens: 'fact', text: 'The pairing is the foundation of Sāṅkhya philosophy. Śaṅkara argues against Sāṅkhya’s dualism at length in his Brahma Sūtra commentary (2.2).', sources: [S.samkhya] },
       { lens: 'wisdom', text: 'Separating the observer from what is observed is a powerful tool for thinking clearly about experience.' },
       { lens: 'lore', text: 'In the Ṛgveda’s Puruṣa Sūkta the cosmic Person is dismembered in sacrifice to make the world.' },
       { lens: 'resonance', text: 'Prakṛti is everything mechanical: matter, mind-stuff, computation. The “hard problem” of consciousness asks the same question as Sāṅkhya: is there a puruṣa beyond it?' },
@@ -163,7 +164,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'ॐ',
     gloss: 'The sacred syllable',
     claims: [
-      { lens: 'fact', text: 'The Māṇḍūkya Upaniṣad maps A, U and M onto waking, dreaming and deep sleep, and the silence after onto the Fourth.' },
+      { lens: 'fact', text: 'The Māṇḍūkya Upaniṣad maps A, U and M onto waking, dreaming and deep sleep, and the silence after onto the Fourth.', sources: [S.mandukya] },
       { lens: 'wisdom', text: 'Chanting a single sound is an effective anchor for attention.' },
       { lens: 'religion', text: 'Om (praṇava) opens prayers and rites across Hindu, Buddhist and Jain traditions as a sacred sound.' },
       { lens: 'resonance', text: 'The young universe really did ring with pressure waves (baryon acoustic oscillations). A poetic echo of primal sound, not a confirmation of it.' },
@@ -175,7 +176,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'तुरीय',
     gloss: 'The Fourth',
     claims: [
-      { lens: 'fact', text: 'The Māṇḍūkya Upaniṣad, only twelve verses long, describes four states: waking, dreaming, dreamless sleep and turīya.' },
+      { lens: 'fact', text: 'The Māṇḍūkya Upaniṣad, only twelve verses long, describes four states: waking, dreaming, dreamless sleep and turīya.', sources: [S.mandukya] },
       { lens: 'wisdom', text: 'Treating waking, dream and deep sleep as states to examine, rather than taking waking as the whole of life, is a sharp phenomenological move.' },
       { lens: 'religion', text: 'Turīya, the non-dual awareness underlying the three states, is the Self itself in Advaita teaching.' },
     ],
@@ -186,7 +187,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'यज्ञ',
     gloss: 'Sacrifice, offering',
     claims: [
-      { lens: 'fact', text: 'Vedic fire-rituals survive. In 1975 the scholar Frits Staal documented a twelve-day Agnicayana performed in Kerala.' },
+      { lens: 'fact', text: 'Vedic fire-rituals survive. In 1975 the scholar Frits Staal documented a twelve-day Agnicayana performed in Kerala.', sources: [S.agnicayana] },
       { lens: 'religion', text: 'Offerings poured into the fire to the gods were the heart of Vedic religion.' },
       { lens: 'wisdom', text: 'The Upaniṣads internalise the fire-ritual: breath, attention and knowledge become the offering, and the sacrifice moves from the altar into the person.' },
       { lens: 'lore', text: 'The Puruṣa Sūkta imagines the world itself made from the first sacrifice.' },
@@ -220,7 +221,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'अन्तःकरण',
     gloss: 'The inner instrument: mind, intellect, ego, memory',
     claims: [
-      { lens: 'fact', text: 'Vedānta divides the inner instrument into manas (mind), buddhi (intellect), ahaṅkāra (I-maker) and citta (memory-stuff).' },
+      { lens: 'fact', text: 'Vedānta divides the inner instrument into manas (mind), buddhi (intellect), ahaṅkāra (I-maker) and citta (memory-stuff).', sources: [S.antahkarana] },
       { lens: 'wisdom', text: 'Naming the parts of the mind, such as impulse, judgement and self-image, helps you notice which one is driving.' },
       { lens: 'resonance', text: 'Engineers also decompose agents into perception, decision, self-model and memory. In Vedānta all four are still prakṛti, so the analogy leaves the knower unexplained.' },
     ],
@@ -231,7 +232,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'दृक् दृश्य',
     gloss: 'The seer and the seen',
     claims: [
-      { lens: 'fact', text: 'The Dṛg-Dṛśya-Viveka, a short Advaita primer, is attributed variously to Śaṅkara, Bhāratī Tīrtha or Vidyāraṇya; the attribution is disputed.' },
+      { lens: 'fact', text: 'The Dṛg-Dṛśya-Viveka, a short Advaita primer, is attributed variously to Śaṅkara, Bhāratī Tīrtha or Vidyāraṇya; the attribution is disputed.', sources: [S.ddv] },
       { lens: 'wisdom', text: 'Whatever can be observed (objects, the eye, the mind’s own states) is “seen.” Sorting experience this way is a method anyone can try.' },
       { lens: 'realisation', text: 'The seer that is never seen is the Self. Advaita claims this can be verified only by turning attention on attention.' },
       { lens: 'resonance', text: 'An AI model is all “seen”: data, weights, activity. Whether any seer could be present in it is unresolved; there is no scientific consensus on machine consciousness.' },
@@ -243,7 +244,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'अहिंसा',
     gloss: 'Non-harm',
     claims: [
-      { lens: 'fact', text: 'Listed among the virtues in the Chāndogya Upaniṣad (3.17.4); Gandhi later made it a method of political action.' },
+      { lens: 'fact', text: 'Listed among the virtues in the Chāndogya Upaniṣad (3.17.4); Gandhi later made it a method of political action.', sources: [S.ahimsa] },
       { lens: 'wisdom', text: 'Begin by not harming, in deed, word and thought. The principle scales from personal life to how we build technology.' },
     ],
   },
@@ -253,7 +254,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'अध्यास',
     gloss: 'Superimposition',
     claims: [
-      { lens: 'fact', text: 'Śaṅkara opens his Brahma Sūtra commentary with a preface on adhyāsa, the mistaken projection of one thing onto another.' },
+      { lens: 'fact', text: 'Śaṅkara opens his Brahma Sūtra commentary with a preface on adhyāsa, the mistaken projection of one thing onto another.', sources: [S.adhyasa] },
       { lens: 'wisdom', text: 'We project qualities onto ourselves and others (“I am my job,” “they are their mistake”). Noticing projection is the start of seeing clearly.' },
       { lens: 'religion', text: 'For Advaita, the root superimposition, of the not-Self onto the Self, is the cause of bondage, ended only by knowledge.' },
       { lens: 'resonance', text: 'People readily project minds onto fluent machines. Adhyāsa names that error, and its reverse.' },

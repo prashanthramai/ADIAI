@@ -1,7 +1,7 @@
 {
   "name": "adiai",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "ADIAI · I, AI and ĀDI — the Self, the machine-mind and the origin, read through the Vedas and Vedānta with every line labelled for what it is.",
   "license": "MIT",
@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run test:coverage && npm run build",
+    "check:sources": "node --experimental-strip-types --no-warnings scripts/check-sources.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

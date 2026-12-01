@@ -19,6 +19,17 @@ import {
 } from '.';
 import { lens } from './lenses';
 import { ATTRIBUTION_LABEL, SHANKARA } from './shankara';
+import { S } from './sources';
+import type { Claim } from './types';
+
+/** Every lens-tagged statement on the site, with where it lives. */
+const ALL_CLAIMS: [string, Claim][] = [
+  ...TEXTS.flatMap((t) => t.facts.map((c) => [`text:${t.slug}`, c] as [string, Claim])),
+  ...CONCEPTS.flatMap((x) => x.claims.map((c) => [`tattva:${x.slug}`, c] as [string, Claim])),
+  ...EPOCHS.flatMap((e) => [e.science, ...e.claims].map((c) => [`epoch:${e.id}`, c] as [string, Claim])),
+  ...SHANKARA.claims.map((c) => ['shankara', c] as [string, Claim]),
+  ['shankara:maxim', { lens: 'fact', text: SHANKARA.maxim.note, sources: SHANKARA.maxim.sources }],
+];
 
 const LENS_IDS = new Set(LENSES.map((l) => l.id));
 const DEVANAGARI = /[ऀ-ॿ]/;
@@ -118,6 +129,25 @@ describe('Ādi Śaṅkara', () => {
 
   it('labels the attribution of every work', () => {
     for (const w of SHANKARA.works) expect(ATTRIBUTION_LABEL[w.status]).toBeTruthy();
+  });
+});
+
+describe('sources', () => {
+  it('cites at least one https source for every Fact', () => {
+    const facts = ALL_CLAIMS.filter(([, c]) => c.lens === 'fact');
+    expect(facts.length).toBeGreaterThan(50);
+    for (const [where, c] of facts) {
+      expect(c.sources?.length, `${where}: ${c.text}`).toBeGreaterThan(0);
+      for (const s of c.sources!) expect(s.url, where).toMatch(/^https:\/\//);
+    }
+  });
+
+  it('has evidence words for every source, and every source is cited', () => {
+    const cited = new Set(ALL_CLAIMS.flatMap(([, c]) => c.sources ?? []).map((s) => s.url));
+    for (const [id, s] of Object.entries(S)) {
+      expect(s.evidence.length, id).toBeGreaterThan(0);
+      expect(cited.has(s.url), `${id} is never cited`).toBe(true);
+    }
   });
 });
 

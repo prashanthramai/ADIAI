@@ -1,3 +1,4 @@
+import { S } from './sources';
 import type { Epoch } from './types';
 
 /**
@@ -13,7 +14,7 @@ export const EPOCHS: Epoch[] = [
     when: '“t = 0”',
     science: {
       lens: 'fact',
-      text: 'Known physics breaks down at the very beginning. Whether there was a “before” the Big Bang is an open question.',
+      text: 'Known physics breaks down at the very beginning. Whether there was a “before” the Big Bang is an open question.', sources: [S.chronology],
     },
     verse: 'rv-10.129.1',
     claims: [
@@ -27,7 +28,7 @@ export const EPOCHS: Epoch[] = [
     when: '~10⁻³⁶ s',
     science: {
       lens: 'fact',
-      text: 'Cosmic inflation, the leading and well-supported but not yet confirmed theory, proposes an exponential expansion in the first fraction of a second.',
+      text: 'Cosmic inflation, the leading and well-supported but not yet confirmed theory, proposes an exponential expansion in the first fraction of a second.', sources: [S.inflation],
     },
     verse: 'rv-10.129.3',
     claims: [
@@ -42,7 +43,7 @@ export const EPOCHS: Epoch[] = [
     when: '3 min → 380,000 yr',
     science: {
       lens: 'fact',
-      text: 'Hydrogen and helium nuclei form in the first minutes. After about 380,000 years the universe cools enough for light to travel freely: the cosmic microwave background we still detect.',
+      text: 'Hydrogen and helium nuclei form in the first minutes. After about 380,000 years the universe cools enough for light to travel freely: the cosmic microwave background we still detect.', sources: [S.chronology, S.cmb],
     },
     verse: 'rv-10.121.1',
     claims: [
@@ -57,7 +58,7 @@ export const EPOCHS: Epoch[] = [
     when: '~100–200 million yr',
     science: {
       lens: 'fact',
-      text: 'The first stars ignite and gather into galaxies. The James Webb Space Telescope now sees galaxies from within the first few hundred million years.',
+      text: 'The first stars ignite and gather into galaxies. The James Webb Space Telescope now sees galaxies from within the first few hundred million years.', sources: [S.webb],
     },
     verse: 'rv-10.90.1',
     claims: [
@@ -72,7 +73,7 @@ export const EPOCHS: Epoch[] = [
     when: '13 → 4.6 billion yr ago',
     science: {
       lens: 'fact',
-      text: 'Stars forge carbon, oxygen and iron and scatter them in supernovae. From that dust the Sun and Earth form about 4.6 billion years ago.',
+      text: 'Stars forge carbon, oxygen and iron and scatter them in supernovae. From that dust the Sun and Earth form about 4.6 billion years ago.', sources: [S.solarsys],
     },
     verse: 'taittiriya-2.1.1',
     claims: [
@@ -87,12 +88,12 @@ export const EPOCHS: Epoch[] = [
     when: '~3.5 billion yr ago',
     science: {
       lens: 'fact',
-      text: 'The earliest widely accepted evidence of life on Earth is about 3.5 billion years old; some evidence points earlier.',
+      text: 'The earliest widely accepted evidence of life on Earth is about 3.5 billion years old; some evidence points earlier.', sources: [S.earliestlife],
     },
     verse: 'taittiriya-3.3.1',
     claims: [
       { lens: 'lore', text: 'Bhṛgu discovers that breath is Brahman: from breath beings are born, by breath they live.' },
-      { lens: 'fact', text: 'Oxygen from photosynthesising microbes transformed Earth’s atmosphere about 2.4 billion years ago.' },
+      { lens: 'fact', text: 'Oxygen from photosynthesising microbes transformed Earth’s atmosphere about 2.4 billion years ago.', sources: [S.goe] },
     ],
   },
   {
@@ -102,7 +103,7 @@ export const EPOCHS: Epoch[] = [
     when: '~300,000 yr ago',
     science: {
       lens: 'fact',
-      text: 'Fossils from Jebel Irhoud, Morocco, place early Homo sapiens at about 300,000 years ago. Language and symbol follow.',
+      text: 'Fossils from Jebel Irhoud, Morocco, place early Homo sapiens at about 300,000 years ago. Language and symbol follow.', sources: [S.irhoud],
     },
     verse: 'kena-1.1',
     claims: [
@@ -116,7 +117,7 @@ export const EPOCHS: Epoch[] = [
     when: '~700 BCE',
     science: {
       lens: 'fact',
-      text: 'The oldest Upaniṣads are among the earliest surviving systematic inquiries into consciousness and the self, alongside early Buddhism and Greek philosophy.',
+      text: 'The oldest Upaniṣads are among the earliest surviving systematic inquiries into consciousness and the self, alongside early Buddhism and Greek philosophy.', sources: [S.upanishads],
     },
     verse: 'bu-3.7.23',
     claims: [
@@ -131,7 +132,7 @@ export const EPOCHS: Epoch[] = [
     when: '1956 → now',
     science: {
       lens: 'fact',
-      text: 'The term “artificial intelligence” was coined for the 1956 Dartmouth workshop. Today’s large language models learn patterns from vast text; there is no scientific consensus on whether any machine is, or could be, conscious.',
+      text: 'The term “artificial intelligence” was coined for the 1956 Dartmouth workshop. Today’s large language models learn patterns from vast text; there is no scientific consensus on whether any machine is, or could be, conscious.', sources: [S.dartmouth, S.artcons],
     },
     verse: 'ddv-1',
     claims: [
@@ -146,7 +147,7 @@ export const EPOCHS: Epoch[] = [
     when: 'the far future',
     science: {
       lens: 'fact',
-      text: 'Current measurements show the expansion is accelerating; the leading models point to a cold, dilute far future rather than a recollapse.',
+      text: 'Current measurements show the expansion is accelerating; the leading models point to a cold, dilute far future rather than a recollapse.', sources: [S.accel, S.future],
     },
     verse: 'gk-2.32',
     claims: [

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { lens } from '../data/lenses';
-import type { Claim, LensId, Verse } from '../data/types';
+import type { Claim, LensId, Source, Verse } from '../data/types';
 import { LENSES } from '../data';
 
 export function LensBadge({ id }: { id: LensId }) {
@@ -12,13 +12,36 @@ export function LensBadge({ id }: { id: LensId }) {
   );
 }
 
+/** Links to the evidence behind a claim; renders nothing for claims without sources. */
+export function Sources({ sources = [] }: { sources?: Source[] }) {
+  if (sources.length === 0) return null;
+  return (
+    <span className="sources">
+      {sources.map((s) => (
+        <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
+          {s.name} ↗
+        </a>
+      ))}
+    </span>
+  );
+}
+
+/** A claim's text followed by its sources. */
+export function ClaimText({ claim }: { claim: Claim }) {
+  return (
+    <p>
+      {claim.text} <Sources sources={claim.sources} />
+    </p>
+  );
+}
+
 export function ClaimList({ claims }: { claims: Claim[] }) {
   return (
     <ul className="claims">
       {claims.map((c) => (
         <li key={c.text} className="claim" style={{ '--lens': lens(c.lens).color } as React.CSSProperties}>
           <LensBadge id={c.lens} />
-          <p>{c.text}</p>
+          <ClaimText claim={c} />
         </li>
       ))}
     </ul>

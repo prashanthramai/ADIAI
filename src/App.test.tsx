@@ -73,6 +73,7 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Ātman' })).toBeInTheDocument();
     expect(screen.getByText(/Named in \d+ streams/)).toBeInTheDocument();
     expect(document.querySelectorAll('.lens-column')).toHaveLength(5);
+    expect(screen.getByRole('link', { name: 'Wikipedia · Ātman (Hinduism) ↗' })).toHaveAttribute('href', expect.stringContaining('wikipedia.org'));
   });
 
   it('a tattva named in one stream says so', () => {
@@ -91,6 +92,7 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Ādi Śaṅkarācārya' })).toBeInTheDocument();
     expect(document.querySelectorAll('.lens-column')).toHaveLength(6);
     expect(screen.getByText('Vivekacūḍāmaṇi')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Wikipedia · Adi Shankara ↗' }).length).toBeGreaterThan(1);
   });
 
   it('the method page lists the lenses and credits', () => {

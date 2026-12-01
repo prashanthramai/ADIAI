@@ -10,12 +10,17 @@ export interface Lens {
   color: string;
 }
 
+export interface Source {
+  name: string;
+  url: string;
+}
+
 /** A single statement, always labelled with the lens it belongs to. */
 export interface Claim {
   lens: LensId;
   text: string;
-  /** Where the statement comes from: a verse id, or a short source note. */
-  source?: string;
+  /** Required for Fact claims: where the evidence can be checked. */
+  sources?: Source[];
 }
 
 export type TextSlug = 'vedas' | 'rudra' | 'upanishads' | 'brahma-sutras' | 'advaita';
@@ -45,7 +50,7 @@ export interface Verse {
   /** ADIAI's own study rendering of the Sanskrit. */
   rendering: string;
   /** Where the Sanskrit was verified, with a link to that edition. */
-  source: { name: string; url: string };
+  source: Source;
   lens: LensId;
   note: string;
   concepts: string[];
