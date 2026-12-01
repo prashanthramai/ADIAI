@@ -17,10 +17,10 @@ export function Tattvas() {
       <SmokeCanvas epoch={0.65} dim />
       <section className="page-head">
         <p className="eyebrow">Tattvas · principles</p>
-        <h1>Ideas through five lenses</h1>
+        <h1>Ideas through six lenses</h1>
         <p className="lede">
           Each tattva is shown as history knows it, as wisdom you can test, as the stories told about it, as the faith that
-          holds it and, where it applies, as an echo in science or AI. Filter to read one lens across every idea.
+          holds it, as what Advaita says can be directly realised and, where it applies, as an echo in science or AI. Filter to read one lens across every idea.
         </p>
         <LensFilter value={lens} onChange={setLens} counts={counts} />
       </section>

@@ -90,7 +90,9 @@ export function VerseCard({ verse }: { verse: Verse }) {
             {c}
           </Link>
         ))}
-        <span className="by">ADIAI rendering</span>
+        <a className="by" href={verse.source.url} target="_blank" rel="noreferrer" title={verse.source.name}>
+          Sanskrit verified · source ↗
+        </a>
       </footer>
     </article>
   );

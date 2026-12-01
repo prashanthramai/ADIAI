@@ -25,8 +25,8 @@ export function fold(s: string): string {
 const PAGES: Omit<SearchItem, 'haystack'>[] = [
   { kind: 'Page', title: 'Cosmic Evolution', subtitle: 'From Ādi to AI, told twice', href: '/evolution' },
   { kind: 'Page', title: '3D Cosmos', subtitle: 'Every verse as a star', href: '/cosmos' },
-  { kind: 'Page', title: 'The Six Streams', subtitle: 'Vedic and Vedāntic sources', href: '/explore' },
-  { kind: 'Page', title: 'Tattvas', subtitle: 'Ideas through five lenses', href: '/tattva' },
+  { kind: 'Page', title: 'The Streams', subtitle: 'Vedas, Rudra–Śiva and Advaita', href: '/explore' },
+  { kind: 'Page', title: 'Tattvas', subtitle: 'Ideas through six lenses', href: '/tattva' },
   { kind: 'Page', title: 'Ādi Śaṅkara', subtitle: 'The Master of this journey', href: '/shankara' },
   { kind: 'Page', title: 'Method', subtitle: 'How ADIAI labels every line', href: '/about' },
 ];

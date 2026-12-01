@@ -25,8 +25,8 @@ const DEVANAGARI = /[ऀ-ॿ]/;
 const unique = (xs: string[]) => new Set(xs).size === xs.length;
 
 describe('lenses', () => {
-  it('defines five distinct lenses, each with a test question', () => {
-    expect(LENSES.map((l) => l.id)).toEqual(['fact', 'wisdom', 'lore', 'religion', 'resonance']);
+  it('defines six distinct lenses, each with a test question', () => {
+    expect(LENSES.map((l) => l.id)).toEqual(['fact', 'wisdom', 'lore', 'religion', 'realisation', 'resonance']);
     expect(unique(LENSES.map((l) => l.color))).toBe(true);
     for (const l of LENSES) expect(l.test).toMatch(/\?$/);
   });
@@ -60,6 +60,22 @@ describe('verses', () => {
       expect(v.concepts.length, v.id).toBeGreaterThan(0);
       for (const c of v.concepts) expect(getConcept(c), `${v.id} → ${c}`).toBeDefined();
     }
+  });
+
+  it('cites the Sanskrit Wikisource edition each verse was verified against', () => {
+    for (const v of VERSES) {
+      expect(v.source.url, v.id).toMatch(/^https:\/\/sa\.wikisource\.org\/wiki\/\S+$/);
+      expect(v.source.name, v.id).toMatch(/^Sanskrit Wikisource · /);
+    }
+  });
+
+  it('stays in scope: no Bhagavad Gītā or Yoga Sūtra verses', () => {
+    expect(VERSES.filter((v) => /^(bg|ys)-/.test(v.id))).toEqual([]);
+    expect(TEXTS.map((t) => t.slug)).toEqual(['vedas', 'rudra', 'upanishads', 'brahma-sutras', 'advaita']);
+  });
+
+  it('labels the Mahāvākyas Realisation', () => {
+    for (const id of ['cu-6.8.7', 'bu-1.4.10']) expect(getVerse(id)!.lens).toBe('realisation');
   });
 
   it('keeps Devanāgarī and IAST apart and never labels a verse Resonance', () => {
@@ -96,7 +112,7 @@ describe('epochs', () => {
 });
 
 describe('Ādi Śaṅkara', () => {
-  it('is read through all five lenses', () => {
+  it('is read through all six lenses', () => {
     expect(new Set(SHANKARA.claims.map((c) => c.lens))).toEqual(LENS_IDS);
   });
 
@@ -113,8 +129,8 @@ describe('lookups and stats', () => {
   });
 
   it('finds the concepts a text speaks to and the verses that name a concept', () => {
-    expect(conceptsOfText('gita').map((c) => c.slug)).toContain('karma');
-    expect(versesOfConcept('kshetrajna').map((v) => v.id)).toEqual(['bg-13.1']);
+    expect(conceptsOfText('rudra').map((c) => c.slug)).toContain('rudra-shiva');
+    expect(versesOfConcept('drg-drsya').map((v) => v.id)).toEqual(['ddv-1']);
   });
 
   it('counts lenses', () => {
@@ -123,6 +139,7 @@ describe('lookups and stats', () => {
       wisdom: 0,
       lore: 1,
       religion: 0,
+      realisation: 0,
       resonance: 0,
     });
   });

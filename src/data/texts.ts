@@ -1,5 +1,9 @@
 import type { SacredText } from './types';
 
+/**
+ * Scope: the Vedas, Shiva as Vedic Rudra and the Śvetāśvatara, and Advaita
+ * Vedānta. The Bhagavad Gītā appears only through Śaṅkara's commentary.
+ */
 export const TEXTS: SacredText[] = [
   {
     slug: 'vedas',
@@ -33,8 +37,39 @@ export const TEXTS: SacredText[] = [
     ],
   },
   {
-    slug: 'upanishads',
+    slug: 'rudra',
     numeral: 'II',
+    title: 'Rudra–Śiva',
+    deva: 'रुद्रः शिवः',
+    iast: 'rudraḥ śivaḥ',
+    stream: 'Śruti · Rudra to Śiva',
+    dating: 'Ṛgveda to c. last centuries BCE',
+    summary:
+      'How the fierce Vedic storm-god Rudra, “the auspicious one,” became Śiva: the one Lord hidden in every being.',
+    emblem: 'trident',
+    hue: '#8fb8ff',
+    facts: [
+      {
+        lens: 'fact',
+        text: 'In the Ṛgveda Rudra is a minor deity with only a handful of hymns: a fierce archer of the storm who is also called upon as a healer.',
+      },
+      {
+        lens: 'fact',
+        text: 'Śiva, “auspicious,” begins as a placating epithet of Rudra and only later becomes his name.',
+      },
+      {
+        lens: 'fact',
+        text: 'The Śrī Rudram (Namakam and Chamakam) stands in the Taittirīya Saṃhitā of the Kṛṣṇa Yajurveda (4.5 and 4.7). It contains the formula namaḥ śivāya.',
+      },
+      {
+        lens: 'fact',
+        text: 'The Śvetāśvatara Upaniṣad, generally dated to the last centuries BCE, is the first text to present Rudra-Śiva as the one supreme reality.',
+      },
+    ],
+  },
+  {
+    slug: 'upanishads',
+    numeral: 'III',
     title: 'The Principal Upaniṣads',
     deva: 'उपनिषदः',
     iast: 'upaniṣadaḥ',
@@ -64,118 +99,64 @@ export const TEXTS: SacredText[] = [
     ],
   },
   {
-    slug: 'gita',
-    numeral: 'III',
-    title: 'Bhagavad Gītā',
-    deva: 'भगवद्गीता',
-    iast: 'bhagavadgītā',
-    stream: 'Smṛti · Prasthāna-trayī',
-    dating: 'c. 400 BCE – 200 CE',
-    summary:
-      'Seven hundred verses on acting well when every option costs something, spoken on a battlefield.',
-    emblem: 'chariot',
-    hue: '#f2c879',
-    facts: [
-      {
-        lens: 'fact',
-        text: '700 verses in 18 chapters, embedded in the Bhīṣma Parva of the Mahābhārata.',
-      },
-      {
-        lens: 'fact',
-        text: 'Scholarly dates range widely, roughly from the 4th century BCE to the 2nd century CE.',
-      },
-      {
-        lens: 'fact',
-        text: 'With the Upaniṣads and the Brahma Sūtras it forms the prasthāna-trayī, the three sources every school of Vedānta must interpret.',
-      },
-      {
-        lens: 'fact',
-        text: 'J. Robert Oppenheimer recalled verse 11.32 when describing the first nuclear test (1945) in a 1965 television interview.',
-      },
-    ],
-  },
-  {
     slug: 'brahma-sutras',
     numeral: 'IV',
-    title: 'Brahma Sūtras',
-    deva: 'ब्रह्मसूत्राणि',
-    iast: 'brahmasūtrāṇi',
-    stream: 'Vedānta · Darśana',
-    dating: 'c. 200 BCE – 450 CE',
+    title: 'Brahma Sūtras with Śaṅkara',
+    deva: 'ब्रह्मसूत्रशाङ्करभाष्यम्',
+    iast: 'brahmasūtra-śāṅkarabhāṣyam',
+    stream: 'Vedānta · Śaṅkara',
+    dating: 'sūtras c. 200 BCE – 450 CE; commentary 8th c.',
     summary:
-      'Bādarāyaṇa’s terse threads that systematise the Upaniṣads, read three ways by three great schools.',
+      'Bādarāyaṇa’s terse threads, read by Ādi Śaṅkara into the system of Advaita, beginning with a preface on why we mistake one thing for another.',
     emblem: 'thread',
     hue: '#d9b25c',
     facts: [
       {
         lens: 'fact',
-        text: 'About 555 sūtras (counts vary by recension) in 4 chapters of 4 parts each, attributed to Bādarāyaṇa.',
+        text: 'About 555 sūtras (counts vary by recension) in 4 chapters of 4 parts each, attributed to Bādarāyaṇa; their final form is dated anywhere from about 200 BCE to 450 CE.',
       },
       {
         lens: 'fact',
-        text: 'Its final form is dated anywhere from about 200 BCE to 450 CE; scholars do not agree.',
+        text: 'The sūtras are too brief to stand alone. Śaṅkara (Advaita), Rāmānuja (Viśiṣṭādvaita) and Madhva (Dvaita) read them into three different philosophies.',
       },
       {
         lens: 'fact',
-        text: 'The sūtras are too brief to stand alone. Śaṅkara (Advaita, 8th c.), Rāmānuja (Viśiṣṭādvaita, 11th–12th c.) and Madhva (Dvaita, 13th c.) read them into three different philosophies.',
+        text: 'Śaṅkara’s commentary (bhāṣya) is accepted as authentic. George Thibaut’s English translation (Sacred Books of the East, vols 34 and 38, 1890 and 1896) is in the public domain.',
+      },
+      {
+        lens: 'fact',
+        text: 'Śaṅkara also commented on the Bhagavad Gītā. ADIAI cites the Gītā only through that commentary, which reads it as teaching that liberation comes from knowledge, not from action alone.',
       },
     ],
   },
   {
-    slug: 'yoga-sutras',
+    slug: 'advaita',
     numeral: 'V',
-    title: 'Patañjali’s Yoga Sūtras',
-    deva: 'योगसूत्राणि',
-    iast: 'yogasūtrāṇi',
-    stream: 'Darśana · Yoga',
-    dating: 'c. 2nd c. BCE – 5th c. CE',
+    title: 'The Advaita Tradition',
+    deva: 'अद्वैतसम्प्रदायः',
+    iast: 'advaitasampradāyaḥ',
+    stream: 'Advaita · before and after Śaṅkara',
+    dating: 'c. 6th c. CE to the 20th century',
     summary:
-      'A manual of attention: how the movements of the mind are stilled until the seer rests in itself.',
-    emblem: 'lotus',
-    hue: '#c9a7ff',
-    facts: [
-      {
-        lens: 'fact',
-        text: 'About 195 sūtras in four pādas: Samādhi, Sādhana, Vibhūti and Kaivalya.',
-      },
-      {
-        lens: 'fact',
-        text: 'Dates proposed range from the 2nd century BCE to the 5th century CE; many scholars now favour c. 325–425 CE.',
-      },
-      {
-        lens: 'fact',
-        text: 'Yoga is one of the six orthodox darśanas and shares its map of matter and spirit with Sāṅkhya.',
-      },
-      {
-        lens: 'fact',
-        text: 'Modern postural yoga draws mainly on later traditions; the Yoga Sūtras say very little about physical postures.',
-      },
-    ],
-  },
-  {
-    slug: 'ashtavakra',
-    numeral: 'VI',
-    title: 'Aṣṭāvakra Gītā',
-    deva: 'अष्टावक्रगीता',
-    iast: 'aṣṭāvakragītā',
-    stream: 'Vedānta · Advaita',
-    dating: 'date uncertain, likely after 8th c. CE',
-    summary:
-      'A dialogue in which the sage tells King Janaka he is already free: Advaita without ritual or argument.',
+      'From Gauḍapāda’s “nothing was ever born” to Ramana’s “Who am I?”: the non-dual inquiry as it was carried forward.',
     emblem: 'mirror',
     hue: '#9fd8e6',
     facts: [
       {
         lens: 'fact',
-        text: 'About 298 verses in 20 chapters, framed as a dialogue between the sage Aṣṭāvakra and King Janaka of Videha.',
+        text: 'Gauḍapāda’s Kārikā on the Māṇḍūkya Upaniṣad (c. 6th–7th c. CE) is the earliest surviving Advaita treatise; tradition makes him the teacher of Śaṅkara’s teacher.',
       },
       {
         lens: 'fact',
-        text: 'Its date and author are unknown; its language and doctrine suggest a composition after Śaṅkara.',
+        text: 'Later classics are labelled “after Śaṅkara”: Vidyāraṇya’s Pañcadaśī (14th c.), the Dṛg-Dṛśya-Viveka (attribution disputed) and the Aṣṭāvakra Gītā (date and author unknown, likely after Śaṅkara).',
       },
       {
         lens: 'fact',
-        text: 'It was valued in the modern era by teachers such as Ramakrishna and Vivekananda.',
+        text: 'Swami Vivekananda (1863–1902) presented Vedānta to the West at the 1893 Parliament of the World’s Religions in Chicago; his Complete Works are in the public domain.',
+      },
+      {
+        lens: 'fact',
+        text: 'Ramana Maharshi (1879–1950) taught self-inquiry through the single question “Who am I?” Nisargadatta Maharaj’s talks were published as I Am That (1973); both are cited here only briefly, as their published English texts remain under copyright.',
       },
     ],
   },

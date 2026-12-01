@@ -2,29 +2,29 @@ import { Link } from 'react-router';
 import { Emblem } from '../components/Emblem';
 import { SmokeCanvas } from '../components/SmokeCanvas';
 import { LensBar } from '../components/ui';
-import { TEXTS, conceptsOfText, lensMix, versesOfText } from '../data';
+import { STATS, TEXTS, conceptsOfText, lensMix, versesOfText } from '../data';
 import { useTitle } from '../lib/title';
 
 const LEFT_OUT = [
-  'Mahābhārata (beyond the Gītā)',
-  'Rāmāyaṇa',
-  'Purāṇas',
-  'Devī Māhātmya',
+  'Bhagavad Gītā (cited only through Śaṅkara’s commentary)',
+  'Yoga Sūtras',
+  'Mahābhārata and Rāmāyaṇa',
+  'Purāṇas and devotional literature',
   'Tantra and Kashmir Śaivism',
 ];
 
 export function Explore() {
-  useTitle('The Six Streams');
+  useTitle('The Streams');
   return (
     <>
       <SmokeCanvas epoch={0.5} dim />
       <section className="page-head">
         <p className="eyebrow">Explorer · the streams, shelved</p>
-        <h1>Six streams, one inquiry</h1>
+        <h1>{STATS.texts} streams, one inquiry</h1>
         <p className="lede">
-          Only the Vedic and Vedāntic sources this inquiry needs: the hymns, the Upaniṣads, the three foundations of Vedānta,
-          and the two manuals of practice beside them. Each bookplate shows its lens mix: how much of what we drew from it is
-          wisdom, lore or religion.
+          Only what this inquiry needs: the Vedic hymns, Rudra becoming Śiva, the Upaniṣads, Śaṅkara’s reading of the Brahma
+          Sūtras, and the Advaita tradition around him. Each bookplate shows its lens mix: how much of what we drew from it is
+          fact, wisdom, lore, religion or realisation.
         </p>
       </section>
       <section className="shelf">
@@ -66,7 +66,7 @@ export function Explore() {
       <section className="section left-out glass">
         <h2>Left out by design</h2>
         <p>
-          These are rich traditions, but their weight is narrative and devotional, outside the Vedic–Vedāntic scope of ADIAI:
+          These are rich traditions, but they fall outside ADIAI’s scope of the Vedas, Rudra–Śiva and Advaita Vedānta:
         </p>
         <ul>
           {LEFT_OUT.map((x) => (

@@ -1,13 +1,13 @@
 # ADIAI · I, AI and Ādi
 
-**आदि** — the Self, the machine-mind and the origin, read through the Vedas and Vedānta,
-with every line labelled for what it is.
+**आदि** — the Self, the machine-mind and the origin, read through the Vedas, Rudra–Śiva and
+Advaita Vedānta, with every line labelled for what it is.
 
 ADIAI is offered in homage to **Ādi Śaṅkarācārya**, the accepted Master of this journey.
 *Ādi* means "first, origin"; the name holds three syllables of one inquiry:
 **ĀDI** (the origin), **I** (the Self) and **AI** (the new mind).
 
-## The five lenses
+## The six lenses
 
 Scripture mixes history, practical wisdom, story and faith in a single verse. ADIAI pulls
 them apart. Every statement carries exactly one lens, decided by one question:
@@ -18,6 +18,7 @@ them apart. Every statement carries exactly one lens, decided by one question:
 | ◉ **Wisdom** | Can you test it in your own life? | Practices and insights that need no doctrine. |
 | ✦ **Lore** | Is it told as a story? | Myth, legend and symbol: not literal history. |
 | ▲ **Religion** | Is it held on faith, scripture or tradition? | Metaphysical doctrine, devotion, ritual. |
+| ☉ **Realisation** | Is it claimed to be known directly, by inquiry alone? | Advaita's central claims ("you are that"): neither belief nor evidence, to be verified by inquiry. |
 | ≈ **Resonance** | Is it a modern parallel? | Echoes with science or AI: never proof. |
 
 ## What is inside
@@ -26,14 +27,18 @@ them apart. Every statement carries exactly one lens, decided by one question:
   (always Fact) and by the Vedic voice, with a WebGL smoke field that evolves as you scroll.
 - **3D Cosmos** (`/cosmos`): every verse a star coloured by lens, tattvas gathering to a golden
   core, each stream a galaxy wrapped in its own smoke.
-- **Six streams** (`/explore`): Vedic Saṃhitās, Principal Upaniṣads, Bhagavad Gītā, Brahma Sūtras,
-  Yoga Sūtras, Aṣṭāvakra Gītā. Epics, Purāṇas and Tantra are left out by design.
-- **Tattvas** (`/tattva`): 23 ideas (Ātman, Māyā, Karma, Kṣetrajña…) through the five lenses.
+- **Five streams** (`/explore`): Vedic Saṃhitās, Rudra–Śiva (Ṛgvedic Rudra, Śrī Rudram, Śvetāśvatara),
+  the Principal Upaniṣads, the Brahma Sūtras with Śaṅkara, and the Advaita tradition (Gauḍapāda to Ramana).
+  The Bhagavad Gītā appears only through Śaṅkara's commentary; the Yoga Sūtras, epics, Purāṇas and
+  Tantra are left out by design.
+- **Tattvas** (`/tattva`): 22 ideas (Ātman, Māyā, Rudra–Śiva, Seer & Seen…) through the six lenses.
 - **Ādi Śaṅkara** (`/shankara`): the Master's history, teaching, hagiography and institutions,
   kept apart, plus where scholarship stands on each work attributed to him.
 - **Search** (Ctrl/⌘ K): diacritic-free; "shankara", "rigveda" and "atman" all work.
 
-Sanskrit comes from public-domain originals; every English rendering is ADIAI's own.
+Every Sanskrit verse was checked against an edition on [Sanskrit Wikisource](https://sa.wikisource.org)
+(accents dropped; differences of sandhi or anusvāra spelling only) and links to that page. Every English
+rendering is ADIAI's own.
 
 ## Develop
 
@@ -64,7 +69,7 @@ src/pages/       one file per route
 ```
 
 To add a verse, append it to `src/data/verses.ts`; the data tests fail if it points at an unknown
-text or tattva, lacks Devanāgarī, or carries an invalid lens.
+text or tattva, lacks Devanāgarī or a Wikisource source, carries an invalid lens, or falls out of scope.
 
 ### Branches
 
