@@ -17,7 +17,7 @@ export function About() {
         </p>
       </section>
       <section className="section prose glass">
-        <h2>The five lenses</h2>
+        <h2>The six lenses</h2>
         <dl className="lens-defs">
           {LENSES.map((l) => (
             <div key={l.id} style={{ '--lens': l.color } as React.CSSProperties}>
@@ -33,11 +33,11 @@ export function About() {
           <li>One lens per statement. When a verse mixes kinds, the note says which part is which.</li>
           <li>Dates for ancient texts are scholarly ranges. Where scholars disagree, ADIAI says so.</li>
           <li>Resonance is never evidence. ADIAI rejects claims that the Vedas “predicted” modern science.</li>
-          <li>Sanskrit comes from public-domain originals. Every English line is ADIAI’s own short study rendering.</li>
+          <li>Every Sanskrit verse is checked against an edition on Sanskrit Wikisource and links to it. Every English line is ADIAI’s own short study rendering.</li>
           <li>Every count on the site is computed from the data, never typed by hand.</li>
           <li>
-            Scope: only the Vedic and Vedāntic sources this inquiry needs. See{' '}
-            <Link to="/explore">the six streams</Link>.
+            Scope: the Vedas, Shiva as Vedic Rudra and the Śvetāśvatara, and Advaita Vedānta. The Bhagavad Gītā
+            appears only through Śaṅkara’s commentary. See <Link to="/explore">the streams</Link>.
           </li>
         </ul>
         <h2>Credits</h2>

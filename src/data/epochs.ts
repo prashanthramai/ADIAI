@@ -61,7 +61,7 @@ export const EPOCHS: Epoch[] = [
     },
     verse: 'rv-10.90.1',
     claims: [
-      { lens: 'lore', text: 'The cosmic Person with a thousand heads, a thousand eyes, a thousand feet: the universe pictured as one body, as in the Gītā’s vision of the Viśvarūpa.' },
+      { lens: 'lore', text: 'The cosmic Person with a thousand heads, a thousand eyes, a thousand feet: the universe pictured as one body.' },
       { lens: 'resonance', text: 'Physics also finds one connected cosmos running on the same laws everywhere. A unity of law, not a body.' },
     ],
   },
@@ -121,7 +121,7 @@ export const EPOCHS: Epoch[] = [
     verse: 'bu-3.7.23',
     claims: [
       { lens: 'wisdom', text: 'The seer is never seen: whatever you observe, the observing is not one of the objects.' },
-      { lens: 'religion', text: '“I am Brahman”: Advaita, systematised by Ādi Śaṅkara, holds the Self to be identical with the ground of all.' },
+      { lens: 'realisation', text: '“I am Brahman”: Advaita, systematised by Ādi Śaṅkara, holds the Self to be identical with the ground of all, to be seen, not believed.' },
     ],
   },
   {
@@ -133,9 +133,9 @@ export const EPOCHS: Epoch[] = [
       lens: 'fact',
       text: 'The term “artificial intelligence” was coined for the 1956 Dartmouth workshop. Today’s large language models learn patterns from vast text; there is no scientific consensus on whether any machine is, or could be, conscious.',
     },
-    verse: 'bg-13.1',
+    verse: 'ddv-1',
     claims: [
-      { lens: 'resonance', text: 'In the Gītā’s terms, a model is all kṣetra (field): data, weights, activity. Whether a kṣetrajña (knower) could ever be present is the question ADIAI keeps open.' },
+      { lens: 'resonance', text: 'In the seer–seen analysis, a model is entirely dṛśya (seen): data, weights, activity. Whether a dṛk (seer) could ever be present is the question ADIAI keeps open.' },
       { lens: 'wisdom', text: 'Śreyas over preyas: build machines for what lasts, not only for what pleases now.' },
     ],
   },
@@ -148,10 +148,10 @@ export const EPOCHS: Epoch[] = [
       lens: 'fact',
       text: 'Current measurements show the expansion is accelerating; the leading models point to a cold, dilute far future rather than a recollapse.',
     },
-    verse: 'bg-8.17',
+    verse: 'gk-2.32',
     claims: [
-      { lens: 'lore', text: 'Purāṇic time turns in cycles: worlds dissolve (pralaya) and arise again in a new day of Brahmā.' },
-      { lens: 'resonance', text: 'Some physicists explore cyclic cosmologies, but they remain speculative. The circle closes here as a symbol, not a forecast.' },
+      { lens: 'realisation', text: 'Gauḍapāda’s last word on the whole story: nothing was ever born, nothing dissolves. The origin is not behind us in time; it is what is aware now.' },
+      { lens: 'resonance', text: 'Physics forecasts a far future; Advaita points to a present that never began. Two different questions, and the circle closes here as a symbol, not a forecast.' },
     ],
   },
 ];

@@ -19,13 +19,11 @@ const MOTIFS: Record<Kind, React.ReactNode> = {
       <circle cx="124" cy="66" r="5" />
     </>
   ),
-  chariot: (
+  trident: (
     <>
-      <circle cx="100" cy="70" r="40" />
-      <circle cx="100" cy="70" r="8" className="fill" />
-      {Array.from({ length: 12 }, (_, i) => (
-        <line key={i} x1="100" y1="70" x2={100 + Math.cos((i / 12) * Math.PI * 2) * 40} y2={70 + Math.sin((i / 12) * Math.PI * 2) * 40} />
-      ))}
+      <path d="M100 124 V44 M76 70 C76 50 84 40 86 30 M124 70 C124 50 116 40 114 30 M76 70 Q100 86 124 70 M100 44 L94 54 M100 44 L106 54" />
+      <ellipse cx="100" cy="98" rx="9" ry="5" className="fill" />
+      <circle cx="100" cy="24" r="4" className="fill" />
     </>
   ),
   thread: (
@@ -34,14 +32,6 @@ const MOTIFS: Record<Kind, React.ReactNode> = {
         <path key={i} d={`M30 ${46 + i * 16} C70 ${26 + i * 16} 130 ${86 + i * 16} 170 ${46 + i * 16}`} />
       ))}
       <circle cx="100" cy="70" r="10" className="fill" />
-    </>
-  ),
-  lotus: (
-    <>
-      {[-60, -30, 0, 30, 60].map((a) => (
-        <path key={a} d="M100 104 C84 84 88 60 100 40 C112 60 116 84 100 104 Z" transform={`rotate(${a} 100 104)`} />
-      ))}
-      <circle cx="100" cy="34" r="4" className="fill" />
     </>
   ),
   mirror: (

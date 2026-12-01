@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import { CONCEPTS, VERSES } from '../data';
+import { CONCEPTS, TEXTS, VERSES } from '../data';
 import { buildDust, buildLayout, rng } from './cosmosLayout';
 import { prefersStill } from './motion';
 import { INDEX, fold, search } from './search';
@@ -17,7 +17,7 @@ describe('search', () => {
   it('finds streams, tattvas, verses and pages without diacritics', () => {
     expect(search('upanisads')[0]!.kind).toBe('Stream');
     expect(search('atman').some((r) => r.href === '/tattva/atman')).toBe(true);
-    expect(search('2.47').some((r) => r.href === '/explore/gita#bg-2.47')).toBe(true);
+    expect(search('7.59.12').some((r) => r.href === '/explore/rudra#rv-7.59.12')).toBe(true);
     expect(search('shankara').some((r) => r.href === '/shankara')).toBe(true);
   });
 
@@ -45,7 +45,7 @@ describe('cosmos layout', () => {
 
   it('places every verse and tattva and draws one thread per verse–tattva link', () => {
     const layout = buildLayout();
-    expect(layout.galaxies).toHaveLength(6);
+    expect(layout.galaxies).toHaveLength(TEXTS.length);
     expect(layout.nodes).toHaveLength(VERSES.length + CONCEPTS.length);
     expect(layout.edges).toHaveLength(VERSES.reduce((n, v) => n + v.concepts.length, 0));
     for (const n of layout.nodes) expect(n.position.every(Number.isFinite)).toBe(true);
@@ -53,8 +53,8 @@ describe('cosmos layout', () => {
 
   it('wraps each galaxy in dust', () => {
     const dust = buildDust(buildLayout(), 10);
-    expect(dust.positions).toHaveLength(6 * 10 * 3);
-    expect(dust.colors).toHaveLength(60);
+    expect(dust.positions).toHaveLength(TEXTS.length * 10 * 3);
+    expect(dust.colors).toHaveLength(TEXTS.length * 10);
   });
 });
 

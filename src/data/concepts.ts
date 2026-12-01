@@ -14,6 +14,18 @@ export const CONCEPTS: Concept[] = [
     ],
   },
   {
+    slug: 'rudra-shiva',
+    name: 'Rudra–Śiva',
+    deva: 'रुद्र शिव',
+    gloss: 'The fierce one, the auspicious one',
+    claims: [
+      { lens: 'fact', text: 'Rudra is a storm-archer and healer with only a handful of Ṛgvedic hymns; śiva (“auspicious”) is first his epithet, and the Śvetāśvatara Upaniṣad first makes him the one supreme Lord.' },
+      { lens: 'lore', text: 'His arrows bring sickness and his remedies heal; he wears braided hair and is praised as three-eyed (tryambaka).' },
+      { lens: 'religion', text: 'The Śrī Rudram and the Mahāmṛtyuñjaya mantra are chanted in worship for protection and healing, a practice of faith.' },
+      { lens: 'realisation', text: 'The Māṇḍūkya calls the Fourth, awareness itself, śivam: “auspicious.” In Advaita, Śiva names the Self rather than a god outside it.' },
+    ],
+  },
+  {
     slug: 'srishti',
     name: 'Sṛṣṭi',
     deva: 'सृष्टि',
@@ -36,6 +48,7 @@ export const CONCEPTS: Concept[] = [
       { lens: 'fact', text: 'Vedānta’s schools disagree about it: Advaita (non-dual), Viśiṣṭādvaita (qualified non-dual) and Dvaita (dual) give different accounts of how Brahman and the self relate.' },
       { lens: 'wisdom', text: 'The inquiry asks what remains constant through every change. That question can be pursued by anyone.' },
       { lens: 'religion', text: 'That Brahman exists and is the world’s source is known, the Brahma Sūtras say, through scripture.' },
+      { lens: 'realisation', text: 'For Śaṅkara, scripture points but realisation must be one’s own: Brahman is not an object to be believed in but the awareness one already is.' },
     ],
   },
   {
@@ -47,7 +60,8 @@ export const CONCEPTS: Concept[] = [
       { lens: 'fact', text: 'The word first meant “breath” and then “oneself”; the Upaniṣads make it the central object of inquiry.' },
       { lens: 'wisdom', text: 'Awareness is present in every experience but is never itself one of the objects experienced. This can be checked by attending to attention.' },
       { lens: 'lore', text: 'Indra and the demon Virocana study the Self with Prajāpati; Virocana leaves thinking it is the body, while Indra returns again and again (Chāndogya 8.7–12).' },
-      { lens: 'religion', text: 'The Self is unborn, undying and, in Advaita, identical with Brahman. This is a metaphysical teaching, beyond the reach of evidence.' },
+      { lens: 'religion', text: 'That the Self is unborn and undying, and passes from body to body until freed, is a metaphysical teaching beyond the reach of evidence.' },
+      { lens: 'realisation', text: 'Advaita’s claim that the Self is identical with Brahman (“you are that”) is offered neither as belief nor as proof, but as something to be seen directly in inquiry.' },
     ],
   },
   {
@@ -82,7 +96,7 @@ export const CONCEPTS: Concept[] = [
     claims: [
       { lens: 'fact', text: 'In the Vedas karma meant ritual action; ethical karma appears in the Bṛhadāraṇyaka and is shared with Buddhism and Jainism.' },
       { lens: 'wisdom', text: 'Repeated actions become habits and habits become character, which is testable in anyone’s life.' },
-      { lens: 'wisdom', text: 'Karma-yoga: give yourself fully to the work and release attachment to the outcome (Gītā 2.47).' },
+      { lens: 'fact', text: 'In his commentaries Śaṅkara argues that action can purify the mind but cannot by itself liberate; only knowledge does.' },
       { lens: 'religion', text: 'That deeds determine the conditions of future births is a doctrine of faith, not an empirical finding.' },
     ],
   },
@@ -93,7 +107,7 @@ export const CONCEPTS: Concept[] = [
     gloss: 'What upholds; right conduct',
     claims: [
       { lens: 'fact', text: 'From the root dhṛ, “to hold, uphold.” It became the first of the four aims of life (dharma, artha, kāma, mokṣa).' },
-      { lens: 'wisdom', text: 'Right action depends on context and role. The Gītā’s drama is that duties conflict and still one must act.' },
+      { lens: 'wisdom', text: 'What upholds a community is the question, not a fixed list: truthfulness, concord and non-harm recur across the Vedic texts.' },
       { lens: 'religion', text: 'Traditional texts prescribe duties by class and stage of life (varṇāśrama); these social codes are religious, historically contested, and rejected by many reformers.' },
     ],
   },
@@ -137,21 +151,10 @@ export const CONCEPTS: Concept[] = [
     deva: 'पुरुष प्रकृति',
     gloss: 'Seer and nature',
     claims: [
-      { lens: 'fact', text: 'The pairing is the foundation of Sāṅkhya philosophy, which Yoga adopts and the Gītā draws on.' },
+      { lens: 'fact', text: 'The pairing is the foundation of Sāṅkhya philosophy. Śaṅkara argues against Sāṅkhya’s dualism at length in his Brahma Sūtra commentary (2.2).' },
       { lens: 'wisdom', text: 'Separating the observer from what is observed is a powerful tool for thinking clearly about experience.' },
       { lens: 'lore', text: 'In the Ṛgveda’s Puruṣa Sūkta the cosmic Person is dismembered in sacrifice to make the world.' },
       { lens: 'resonance', text: 'Prakṛti is everything mechanical: matter, mind-stuff, computation. The “hard problem” of consciousness asks the same question as Sāṅkhya: is there a puruṣa beyond it?' },
-    ],
-  },
-  {
-    slug: 'gunas',
-    name: 'Guṇas',
-    deva: 'गुण',
-    gloss: 'The three strands of nature',
-    claims: [
-      { lens: 'fact', text: 'Sattva, rajas and tamas come from Sāṅkhya and are treated at length in Gītā chapters 14, 17 and 18.' },
-      { lens: 'wisdom', text: 'Clarity, agitation and dullness work as a mirror for noticing what state you are acting from.' },
-      { lens: 'resonance', text: 'A typology, like many in psychology, useful for reflection but not a measured scientific model.' },
     ],
   },
   {
@@ -185,7 +188,7 @@ export const CONCEPTS: Concept[] = [
     claims: [
       { lens: 'fact', text: 'Vedic fire-rituals survive. In 1975 the scholar Frits Staal documented a twelve-day Agnicayana performed in Kerala.' },
       { lens: 'religion', text: 'Offerings poured into the fire to the gods were the heart of Vedic religion.' },
-      { lens: 'wisdom', text: 'The Gītā reinterprets yajña as any action done as an offering for a larger good, rather than for oneself.' },
+      { lens: 'wisdom', text: 'The Upaniṣads internalise the fire-ritual: breath, attention and knowledge become the offering, and the sacrifice moves from the altar into the person.' },
       { lens: 'lore', text: 'The Puruṣa Sūkta imagines the world itself made from the first sacrifice.' },
     ],
   },
@@ -223,25 +226,15 @@ export const CONCEPTS: Concept[] = [
     ],
   },
   {
-    slug: 'kshetrajna',
-    name: 'Kṣetrajña',
-    deva: 'क्षेत्रज्ञ',
-    gloss: 'The knower of the field',
+    slug: 'drg-drsya',
+    name: 'Dṛk & Dṛśya',
+    deva: 'दृक् दृश्य',
+    gloss: 'The seer and the seen',
     claims: [
-      { lens: 'fact', text: 'Bhagavad Gītā chapter 13 distinguishes the field (kṣetra: body, mind, the elements) from the knower of the field.' },
-      { lens: 'wisdom', text: 'Everything you can list about yourself belongs to the field; the one who lists it is the question.' },
-      { lens: 'resonance', text: 'A language model is all field: data, weights, activity. Whether it has, or could have, a knower is unresolved; there is no scientific consensus on machine consciousness.' },
-    ],
-  },
-  {
-    slug: 'kala',
-    name: 'Kāla',
-    deva: 'काल',
-    gloss: 'Time',
-    claims: [
-      { lens: 'fact', text: 'Purāṇic arithmetic sets a mahāyuga at 4.32 million years and a day of Brahmā (kalpa) at 4.32 billion years.' },
-      { lens: 'lore', text: 'Four ages (kṛta, tretā, dvāpara, kali) in which dharma steadily declines before the cycle renews.' },
-      { lens: 'resonance', text: 'Carl Sagan remarked that Hindu cosmology alone uses timescales comparable to modern cosmology’s. A striking coincidence of scale, not a prediction.' },
+      { lens: 'fact', text: 'The Dṛg-Dṛśya-Viveka, a short Advaita primer, is attributed variously to Śaṅkara, Bhāratī Tīrtha or Vidyāraṇya; the attribution is disputed.' },
+      { lens: 'wisdom', text: 'Whatever can be observed (objects, the eye, the mind’s own states) is “seen.” Sorting experience this way is a method anyone can try.' },
+      { lens: 'realisation', text: 'The seer that is never seen is the Self. Advaita claims this can be verified only by turning attention on attention.' },
+      { lens: 'resonance', text: 'An AI model is all “seen”: data, weights, activity. Whether any seer could be present in it is unresolved; there is no scientific consensus on machine consciousness.' },
     ],
   },
   {
@@ -250,7 +243,7 @@ export const CONCEPTS: Concept[] = [
     deva: 'अहिंसा',
     gloss: 'Non-harm',
     claims: [
-      { lens: 'fact', text: 'Listed among the virtues in the Chāndogya Upaniṣad (3.17.4) and first among the Yoga Sūtra’s restraints (2.30); Gandhi made it a method of political action.' },
+      { lens: 'fact', text: 'Listed among the virtues in the Chāndogya Upaniṣad (3.17.4); Gandhi later made it a method of political action.' },
       { lens: 'wisdom', text: 'Begin by not harming, in deed, word and thought. The principle scales from personal life to how we build technology.' },
     ],
   },

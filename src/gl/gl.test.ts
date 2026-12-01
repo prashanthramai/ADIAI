@@ -65,7 +65,7 @@ describe('createCosmos', () => {
     const { container, onFocus, handle } = make();
     runFrames(1); // labels are placed on the first render
     const labels = container.querySelectorAll<HTMLButtonElement>('.cosmos-label');
-    expect(labels).toHaveLength(6);
+    expect(labels).toHaveLength(layout.galaxies.length);
     labels[0]!.click();
     expect(onFocus).toHaveBeenCalledWith('vedas');
     handle!.dispose();
@@ -98,7 +98,7 @@ describe('createCosmos', () => {
 
   it('flies to a galaxy and back home, then settles', () => {
     const { handle } = make();
-    handle!.focus('gita');
+    handle!.focus('rudra');
     runFrames(200);
     handle!.focus(null);
     runFrames(200);

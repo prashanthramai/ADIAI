@@ -110,15 +110,15 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <p>
-          <Mark size={18} /> ADIAI · in homage to Ādi Śaṅkarācārya · every line labelled Fact, Wisdom, Lore, Religion or
-          Resonance.
+          <Mark size={18} /> ADIAI · in homage to Ādi Śaṅkarācārya · every line labelled Fact, Wisdom, Lore, Religion,
+          Realisation or Resonance.
         </p>
         <p className="faint">
           Inspired by and structurally indebted to{' '}
           <a href="https://github.com/HimanshuMohanty-Git24/visvarupa" target="_blank" rel="noreferrer">
             Viśvarūpa
           </a>{' '}
-          (MIT). Sanskrit from public-domain originals; English renderings are ADIAI’s own.
+          (MIT). Sanskrit verified against Sanskrit Wikisource; English renderings are ADIAI’s own.
         </p>
         <p className="deva-line" lang="sa">
           सर्वं खल्विदं ब्रह्म

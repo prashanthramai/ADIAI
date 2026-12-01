@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { Raycaster } from 'three';
 import { App } from './App';
-import { STATS, VERSES } from './data';
+import { STATS, TEXTS, VERSES } from './data';
 import { webgl } from './test/webgl';
 
 const visit = (path: string) =>
@@ -14,11 +14,11 @@ const visit = (path: string) =>
   );
 
 describe('pages', () => {
-  it('home shows the name, the verse, computed stats and the five lenses', () => {
+  it('home shows the name, the verse, computed stats and the six lenses', () => {
     visit('/');
     expect(screen.getByRole('heading', { level: 1, name: 'ADIAI' })).toBeInTheDocument();
     expect(screen.getByText(String(STATS.claims))).toBeInTheDocument();
-    for (const name of ['Fact', 'Wisdom', 'Lore', 'Religion', 'Resonance'])
+    for (const name of ['Fact', 'Wisdom', 'Lore', 'Religion', 'Realisation', 'Resonance'])
       expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument();
     expect(document.title).toBe('ADIAI · I, AI and Ādi');
   });
@@ -36,14 +36,19 @@ describe('pages', () => {
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
   });
 
-  it('explore shelves the six streams', () => {
+  it('explore shelves every stream', () => {
     visit('/explore');
-    expect(screen.getAllByText(/Open the stream/)).toHaveLength(6);
+    expect(screen.getByRole('heading', { level: 1, name: `${TEXTS.length} streams, one inquiry` })).toBeInTheDocument();
+    expect(screen.getAllByText(/Open the stream/)).toHaveLength(TEXTS.length);
     expect(screen.getByText('Left out by design')).toBeInTheDocument();
   });
 
-  it('a stream filters its verses by lens', async () => {
-    visit('/explore/gita');
+  it('a stream filters its verses by lens and links each verse to its source', async () => {
+    visit('/explore/upanishads');
+    expect(screen.getAllByRole('link', { name: /Sanskrit verified/ })[0]).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^https:\/\/sa\.wikisource\.org\//),
+    );
     const filter = screen.getByRole('group', { name: 'Filter by lens' });
     const all = document.querySelectorAll('.verse').length;
     await userEvent.click(within(filter).getByRole('button', { name: /Religion/ }));
@@ -67,7 +72,7 @@ describe('pages', () => {
     visit('/tattva/atman');
     expect(screen.getByRole('heading', { level: 1, name: 'Ātman' })).toBeInTheDocument();
     expect(screen.getByText(/Named in \d+ streams/)).toBeInTheDocument();
-    expect(document.querySelectorAll('.lens-column')).toHaveLength(4);
+    expect(document.querySelectorAll('.lens-column')).toHaveLength(5);
   });
 
   it('a tattva named in one stream says so', () => {
@@ -76,7 +81,7 @@ describe('pages', () => {
   });
 
   it('a tattva without verses shows its lenses only', () => {
-    visit('/tattva/adhyasa');
+    visit('/tattva/ahimsa');
     expect(screen.queryByText(/Named in/)).not.toBeInTheDocument();
     expect(screen.queryByText('Verses that name it')).not.toBeInTheDocument();
   });
@@ -84,7 +89,7 @@ describe('pages', () => {
   it('the Master is read through every lens, with attributions', () => {
     visit('/shankara');
     expect(screen.getByRole('heading', { level: 1, name: 'Ādi Śaṅkarācārya' })).toBeInTheDocument();
-    expect(document.querySelectorAll('.lens-column')).toHaveLength(5);
+    expect(document.querySelectorAll('.lens-column')).toHaveLength(6);
     expect(screen.getByText('Vivekacūḍāmaṇi')).toBeInTheDocument();
   });
 
@@ -124,8 +129,8 @@ describe('3D cosmos', () => {
     expect(screen.getByRole('heading', { name: 'Every verse a star' })).toBeInTheDocument();
 
     const bar = screen.getByRole('group', { name: 'Fly to a stream' });
-    await userEvent.click(within(bar).getByRole('button', { name: 'Bhagavad Gītā' }));
-    expect(within(bar).getByRole('button', { name: 'Bhagavad Gītā' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(within(bar).getByRole('button', { name: 'Rudra–Śiva' }));
+    expect(within(bar).getByRole('button', { name: 'Rudra–Śiva' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(within(bar).getByRole('button', { name: 'All streams' }));
     expect(within(bar).getByRole('button', { name: 'All streams' })).toHaveAttribute('aria-pressed', 'true');
   });
@@ -170,9 +175,9 @@ describe('layout', () => {
   it('navigates when a result is clicked', async () => {
     visit('/');
     await userEvent.click(screen.getByRole('button', { name: /Search/ }));
-    await userEvent.type(screen.getByRole('dialog').querySelector('input')!, 'yoga sutras');
-    await userEvent.click(screen.getAllByRole('button', { name: /Yoga Sūtras/ })[0]!);
-    expect(screen.getByRole('heading', { level: 1, name: 'Patañjali’s Yoga Sūtras' })).toBeInTheDocument();
+    await userEvent.type(screen.getByRole('dialog').querySelector('input')!, 'advaita tradition');
+    await userEvent.click(screen.getAllByRole('button', { name: /The Advaita Tradition/ })[0]!);
+    expect(screen.getByRole('heading', { level: 1, name: 'The Advaita Tradition' })).toBeInTheDocument();
   });
 
   it('toggles the phone menu and closes it on navigation', async () => {
@@ -185,9 +190,9 @@ describe('layout', () => {
   });
 
   it('scrolls to a linked verse, or to the top when it is missing', () => {
-    visit('/explore/gita#bg-2.47');
+    visit('/explore/rudra#rv-7.59.12');
     expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
-    visit('/explore/gita#missing');
+    visit('/explore/rudra#missing');
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });
