@@ -34,6 +34,7 @@ export const SHANKARA = {
     { lens: 'lore', text: 'He debated the ritualist Maṇḍana Miśra for days, with Maṇḍana’s wife Ubhaya Bhāratī as judge; the loser became the winner’s disciple.' },
     { lens: 'lore', text: 'He walked the length of India in a “conquest of the quarters” (digvijaya) and died at the age of thirty-two.' },
     { lens: 'fact', text: 'These stories come from hagiographies (Śaṅkara-vijayas) written centuries later; the best known is traditionally dated to the 14th century.' },
+    { lens: 'realisation', text: 'His central claim: liberation is not produced by any act but recognised. The Self is already free (nitya-mukta); knowledge only removes the superimposition that hides it.' },
     { lens: 'religion', text: 'Tradition credits him with founding four monasteries (maṭhas) at Śṛṅgeri, Dvārakā, Purī and Jyotirmaṭh; historians debate how much of this goes back to him.' },
     { lens: 'religion', text: 'The Smārta tradition reveres him as a teacher and, for many, as an incarnation of Śiva.' },
     { lens: 'resonance', text: 'An inquiry that starts by doubting appearances and checking sources is what we now ask of every claim made by people and by machines.' },

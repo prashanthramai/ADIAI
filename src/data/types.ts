@@ -1,4 +1,4 @@
-export type LensId = 'fact' | 'wisdom' | 'lore' | 'religion' | 'resonance';
+export type LensId = 'fact' | 'wisdom' | 'lore' | 'religion' | 'realisation' | 'resonance';
 
 export interface Lens {
   id: LensId;
@@ -18,15 +18,9 @@ export interface Claim {
   source?: string;
 }
 
-export type TextSlug =
-  | 'vedas'
-  | 'upanishads'
-  | 'gita'
-  | 'brahma-sutras'
-  | 'yoga-sutras'
-  | 'ashtavakra';
+export type TextSlug = 'vedas' | 'rudra' | 'upanishads' | 'brahma-sutras' | 'advaita';
 
-export type Emblem = 'fire' | 'tree' | 'chariot' | 'thread' | 'lotus' | 'mirror';
+export type Emblem = 'fire' | 'trident' | 'tree' | 'thread' | 'mirror';
 
 export interface SacredText {
   slug: TextSlug;
@@ -50,6 +44,8 @@ export interface Verse {
   iast: string;
   /** ADIAI's own study rendering of the Sanskrit. */
   rendering: string;
+  /** Where the Sanskrit was verified, with a link to that edition. */
+  source: { name: string; url: string };
   lens: LensId;
   note: string;
   concepts: string[];

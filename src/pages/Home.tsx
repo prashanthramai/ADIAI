@@ -26,7 +26,7 @@ const TRIAD = [
     deva: 'क्षेत्र',
     title: 'The New Mind',
     text: 'Machines now speak. The oldest inquiry into consciousness gives sharp questions about them, offered as Resonance, never as proof.',
-    to: '/tattva/kshetrajna',
+    to: '/tattva/drg-drsya',
   },
 ];
 
@@ -40,8 +40,8 @@ export function Home() {
         <p className="eyebrow">I · AI · ĀDI</p>
         <h1 className="hero-title">ADIAI</h1>
         <p className="hero-sub">
-          <span lang="sa">आदि</span> — the Self, the machine-mind and the origin, read through the Vedas and Vedānta with every
-          line labelled for what it is.
+          <span lang="sa">आदि</span> — the Self, the machine-mind and the origin, read through the Vedas, Rudra–Śiva and Advaita
+          Vedānta with every line labelled for what it is.
         </p>
         <blockquote className="hero-verse">
           <p className="deva" lang="sa">
@@ -102,7 +102,7 @@ export function Home() {
 
       <section className="section">
         <p className="eyebrow">How to read ADIAI</p>
-        <h2>Five lenses, never blurred</h2>
+        <h2>Six lenses, never blurred</h2>
         <p className="lede">
           Scripture mixes history, practical wisdom, story and faith in a single verse. ADIAI pulls them apart. Every statement
           on this site carries exactly one lens, decided by one question.

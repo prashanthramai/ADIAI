@@ -38,6 +38,15 @@ export const LENSES: Lens[] = [
     color: '#b79cff',
   },
   {
+    id: 'realisation',
+    name: 'Realisation',
+    glyph: '☉',
+    test: 'Is it claimed to be known directly, by inquiry alone?',
+    description:
+      'Advaita’s central claims, such as “you are that”: offered neither as belief nor as evidence, but as something each person is invited to verify by direct inquiry. ADIAI can point; only you can check.',
+    color: '#eef0ff',
+  },
+  {
     id: 'resonance',
     name: 'Resonance',
     glyph: '≈',
