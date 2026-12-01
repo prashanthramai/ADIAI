@@ -205,6 +205,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .claim { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .claim .lens-badge { justify-self: start; margin-top: 3px; }
 .claim p { margin: 0; color: var(--text); font-size: 16px; }
+.sources { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; margin-left: 2px; }
+.sources a { font: 11px var(--ui); letter-spacing: 0.02em; color: #8fd3e8; opacity: 0.8; white-space: nowrap; }
+.sources a:hover { opacity: 1; }
 
 /* ── Tattvas ──────────────────────────────────────── */
 .tattva-grid { max-width: 1200px; margin: 0 auto; padding: 8px var(--gutter); grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SmokeCanvas } from '../components/SmokeCanvas';
-import { ClaimList, LensBadge, VerseCard } from '../components/ui';
+import { ClaimList, ClaimText, LensBadge, VerseCard } from '../components/ui';
 import { EPOCHS, getVerse } from '../data';
 import { useTitle } from '../lib/title';
 
@@ -58,7 +58,7 @@ export function Evolution() {
             <div className="epoch-body">
               <div className="science glass">
                 <LensBadge id={e.science.lens} />
-                <p>{e.science.text}</p>
+                <ClaimText claim={e.science} />
               </div>
               <VerseCard verse={verse} />
               <ClaimList claims={e.claims} />

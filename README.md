@@ -57,6 +57,7 @@ npm run check          # lint (0 warnings) · typecheck · tests at 100% coverag
 | `npm test` | Vitest |
 | `npm run test:coverage` | Vitest with a 100% statement/branch/function/line threshold |
 | `npm run build` | Production build to `dist/` |
+| `npm run check:sources` | Re-download every cited source and confirm its evidence words (network) |
 
 ### Layout
 
@@ -67,6 +68,13 @@ src/gl/          WebGL: the smoke shader and the 3D cosmos (three.js, lazy-loade
 src/components/  layout, lens badges and filters, verse cards, procedural emblems
 src/pages/       one file per route
 ```
+
+### How sources are checked
+
+- **Every Fact cites a source.** The data tests fail if any Fact-lens statement lacks one, or if a source is listed but never cited.
+- **Every source carries evidence words** (`src/data/sources.ts`): terms the page must contain for the claims that cite it, such as "1,028" for the Ṛgveda's hymn count.
+- **`npm run check:sources`** downloads every source and fails if a page has moved or no longer contains its evidence. It needs network access, so it runs on demand rather than in CI.
+- **Every Sanskrit verse links to the Sanskrit Wikisource edition** it was checked against.
 
 To add a verse, append it to `src/data/verses.ts`; the data tests fail if it points at an unknown
 text or tattva, lacks Devanāgarī or a Wikisource source, carries an invalid lens, or falls out of scope.
