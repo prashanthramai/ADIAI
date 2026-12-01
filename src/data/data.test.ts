@@ -1,0 +1,142 @@
+/**
+ * Content gates: the data must be internally consistent and every
+ * statement must carry a valid lens. These run on every commit.
+ */
+import {
+  CONCEPTS,
+  EPOCHS,
+  LENSES,
+  STATS,
+  TEXTS,
+  VERSES,
+  conceptsOfText,
+  getConcept,
+  getText,
+  getVerse,
+  lensMix,
+  versesOfConcept,
+  versesOfText,
+} from '.';
+import { lens } from './lenses';
+import { ATTRIBUTION_LABEL, SHANKARA } from './shankara';
+
+const LENS_IDS = new Set(LENSES.map((l) => l.id));
+const DEVANAGARI = /[ऀ-ॿ]/;
+const unique = (xs: string[]) => new Set(xs).size === xs.length;
+
+describe('lenses', () => {
+  it('defines five distinct lenses, each with a test question', () => {
+    expect(LENSES.map((l) => l.id)).toEqual(['fact', 'wisdom', 'lore', 'religion', 'resonance']);
+    expect(unique(LENSES.map((l) => l.color))).toBe(true);
+    for (const l of LENSES) expect(l.test).toMatch(/\?$/);
+  });
+
+  it('looks a lens up by id', () => {
+    expect(lens('lore').name).toBe('Lore');
+  });
+});
+
+describe('texts', () => {
+  it('has unique slugs and only Fact-lens facts', () => {
+    expect(unique(TEXTS.map((t) => t.slug))).toBe(true);
+    for (const t of TEXTS) {
+      expect(t.facts.length).toBeGreaterThan(0);
+      expect(t.facts.every((f) => f.lens === 'fact')).toBe(true);
+      expect(t.deva).toMatch(DEVANAGARI);
+    }
+  });
+
+  it('gives every text at least three verses', () => {
+    for (const t of TEXTS) expect(versesOfText(t.slug).length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('verses', () => {
+  it('has unique ids that point at real texts and concepts', () => {
+    expect(unique(VERSES.map((v) => v.id))).toBe(true);
+    for (const v of VERSES) {
+      expect(getText(v.text), v.id).toBeDefined();
+      expect(LENS_IDS.has(v.lens), v.id).toBe(true);
+      expect(v.concepts.length, v.id).toBeGreaterThan(0);
+      for (const c of v.concepts) expect(getConcept(c), `${v.id} → ${c}`).toBeDefined();
+    }
+  });
+
+  it('keeps Devanāgarī and IAST apart and never labels a verse Resonance', () => {
+    for (const v of VERSES) {
+      expect(v.deva, v.id).toMatch(DEVANAGARI);
+      expect(v.iast, v.id).not.toMatch(DEVANAGARI);
+      expect(v.lens, v.id).not.toBe('resonance');
+    }
+  });
+});
+
+describe('concepts', () => {
+  it('has unique slugs and every claim has a valid lens', () => {
+    expect(unique(CONCEPTS.map((c) => c.slug))).toBe(true);
+    for (const c of CONCEPTS) {
+      expect(c.claims.length, c.slug).toBeGreaterThanOrEqual(2);
+      for (const claim of c.claims) expect(LENS_IDS.has(claim.lens), c.slug).toBe(true);
+    }
+  });
+
+  it('views every concept through more than one lens', () => {
+    for (const c of CONCEPTS) expect(new Set(c.claims.map((x) => x.lens)).size, c.slug).toBeGreaterThan(1);
+  });
+});
+
+describe('epochs', () => {
+  it('always lets science speak as Fact, and cites a real verse', () => {
+    expect(unique(EPOCHS.map((e) => e.id))).toBe(true);
+    for (const e of EPOCHS) {
+      expect(e.science.lens).toBe('fact');
+      expect(getVerse(e.verse), e.id).toBeDefined();
+    }
+  });
+});
+
+describe('Ādi Śaṅkara', () => {
+  it('is read through all five lenses', () => {
+    expect(new Set(SHANKARA.claims.map((c) => c.lens))).toEqual(LENS_IDS);
+  });
+
+  it('labels the attribution of every work', () => {
+    for (const w of SHANKARA.works) expect(ATTRIBUTION_LABEL[w.status]).toBeTruthy();
+  });
+});
+
+describe('lookups and stats', () => {
+  it('returns undefined for unknown ids', () => {
+    expect(getText('nope')).toBeUndefined();
+    expect(getConcept('nope')).toBeUndefined();
+    expect(getVerse('nope')).toBeUndefined();
+  });
+
+  it('finds the concepts a text speaks to and the verses that name a concept', () => {
+    expect(conceptsOfText('gita').map((c) => c.slug)).toContain('karma');
+    expect(versesOfConcept('kshetrajna').map((v) => v.id)).toEqual(['bg-13.1']);
+  });
+
+  it('counts lenses', () => {
+    expect(lensMix([{ lens: 'fact' }, { lens: 'fact' }, { lens: 'lore' }])).toEqual({
+      fact: 2,
+      wisdom: 0,
+      lore: 1,
+      religion: 0,
+      resonance: 0,
+    });
+  });
+
+  it('computes every count from the data', () => {
+    expect(STATS).toEqual({
+      texts: TEXTS.length,
+      verses: VERSES.length,
+      concepts: CONCEPTS.length,
+      epochs: EPOCHS.length,
+      claims:
+        CONCEPTS.flatMap((c) => c.claims).length +
+        TEXTS.flatMap((t) => t.facts).length +
+        EPOCHS.flatMap((e) => [e.science, ...e.claims]).length,
+    });
+  });
+});
